@@ -1,0 +1,22 @@
+[build]
+  publish = "."
+  functions = "."
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@netlify/blobs"]
+
+[[redirects]]
+  from = "/refer/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/refer%20code/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/refer-code/*"
+  to = "/index.html"
+  status = 200

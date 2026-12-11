@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<title>CINDIGO SENSI</title>
+<link rel="icon" href="/cindigo.jpg">
+<style>
+:root{--bg:#0e1426;--card:#090d17;--card2:#111a30;--cy:#19f0ff;--red:#ff2a4a;--red2:#ff6a00;--gold:#ffc46b;--pur:#a31fd0;--pink:#ee1d63;--txt:#fff;--mut:#9aa6c0;--line:#1c2a44}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}
+body{min-height:100vh;padding-bottom:96px;background:radial-gradient(70% 40% at 100% 0%,#4a1560 0%,transparent 60%),radial-gradient(60% 40% at 0% 100%,#2a0f4a 0%,transparent 60%),var(--bg);background-attachment:fixed}
+#embers{position:fixed;inset:0;z-index:0;pointer-events:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(5,8,16,.9);backdrop-filter:blur(10px);border-bottom:2px solid #6b1d2a}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--red);box-shadow:0 0 14px var(--red);animation:pulse 2.4s infinite}
+.brand b{font-size:20px;letter-spacing:1px;background:linear-gradient(90deg,#ff4a4a,#c0c8d8,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.joinbtn{display:flex;align-items:center;gap:6px;border:0;padding:9px 14px;border-radius:999px;color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;background:linear-gradient(135deg,#1fa855,#0c7a3c);box-shadow:0 0 14px rgba(31,168,85,.6);cursor:pointer;animation:pulseG 2s infinite}
+.joinbtn svg{width:16px;height:16px;fill:#fff}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:14px}
+.tab{display:none}
+.tab.on{display:block;animation:slideUp .45s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px var(--red)}50%{box-shadow:0 0 22px var(--red),0 0 36px var(--red2)}}
+@keyframes pulseG{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes borderflow{to{background-position:300% 0}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+
+/* page header like the reference */
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ph .ic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--cy);background:rgba(25,240,255,.08);color:var(--cy)}
+.ph .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph.pk .ic{border-color:#ff4a8a;background:rgba(255,74,138,.1);color:#ff4a8a}
+.ph h1{margin:0;font-size:24px;letter-spacing:1.5px;font-weight:900}
+.ph p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.grad{background:linear-gradient(90deg,var(--cy),#ff6a8a,#c04aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero */
+.hero{position:relative;border-radius:20px;padding:3px;background:linear-gradient(90deg,var(--red),var(--red2),var(--gold),var(--red));background-size:300% 100%;animation:borderflow 5s linear infinite;box-shadow:0 0 30px rgba(255,42,74,.4)}
+.hero img{display:block;width:100%;border-radius:18px;aspect-ratio:1/1;object-fit:cover}
+.hero .tag{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.75);border:1px solid var(--red);font-weight:800;font-size:12px;letter-spacing:1.5px;color:var(--gold)}
+.drop{margin:16px 0 8px;text-align:center;font-weight:900;letter-spacing:1px;font-size:15px;color:var(--gold);text-shadow:0 0 12px rgba(255,106,0,.7);animation:float 2.6s infinite}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+label.l{display:block;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--cy);margin-bottom:8px}
+input.in{width:100%;padding:15px;border-radius:14px;border:2px solid #14707a;background:#000;color:#fff;font-size:16px;outline:none;transition:.2s}
+input.in:focus{border-color:var(--cy);box-shadow:0 0 14px rgba(25,240,255,.35)}
+.sug{margin-top:8px;border-radius:12px;overflow:hidden;border:1px solid var(--line);max-height:300px;overflow-y:auto}
+.sug h6{margin:0;padding:8px 14px;font-size:11px;letter-spacing:1.5px;color:var(--gold);background:#0c1220}
+.sug div{padding:12px 14px;background:#0b1120;border-bottom:1px solid var(--line);cursor:pointer;font-weight:600;animation:pop .25s}
+.sug div:active{background:#1b2a4a}
+.ok{color:#4cff8a;font-weight:800;font-size:13px;margin-top:8px}
+.notfound{margin-top:10px;padding:14px;border-radius:12px;background:#2a0b14;border:1px solid var(--red);text-align:center;animation:pop .3s}
+.notfound p{margin:0 0 10px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:#101a2e;color:#fff;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}
+.chip.sel{background:var(--cy);color:#001;border-color:transparent;box-shadow:0 0 16px rgba(25,240,255,.5);transform:scale(1.05)}
+.btn{display:block;width:100%;border:0;padding:15px;border-radius:14px;color:#fff;font-weight:900;font-size:15px;letter-spacing:2px;cursor:pointer;background:linear-gradient(90deg,var(--pur),var(--pink));box-shadow:0 0 22px rgba(238,29,99,.4);text-align:center;text-decoration:none;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled],.btn.dim{opacity:.35;filter:grayscale(.5);pointer-events:none;box-shadow:none}
+.btn.gen:not([disabled]):not(.dim){animation:pulseG 1.8s infinite}
+.btn.ghost{background:transparent;border:1.5px solid #3a4a6a;box-shadow:none}
+.btn.green{background:linear-gradient(135deg,#1fa855,#0c7a3c);box-shadow:0 0 18px rgba(31,168,85,.5)}
+.btn.cy{background:linear-gradient(90deg,#0aa5c0,#2563eb);box-shadow:none}
+.hidden{display:none!important}
+
+/* share panel */
+.spop{width:100%;max-width:420px;max-height:96vh;overflow-y:auto;animation:pop .35s}
+.spop .card{margin-top:10px;padding:12px}
+.spop .notice h2{font-size:17px}
+.notice{background:#fff7e8;color:#000;border-radius:16px;padding:16px;border:3px solid #000;box-shadow:0 0 24px rgba(255,196,107,.5);animation:pop .4s}
+.notice h2{margin:0 0 10px;font-size:19px;font-weight:900;line-height:1.25;color:#000;-webkit-text-stroke:.6px #000;text-transform:uppercase}
+.notice .red{margin:0 0 10px;font-weight:900;color:#e00000;text-transform:uppercase;font-size:14px}
+.notice small{display:block;color:#222;font-weight:800;font-size:11.5px;line-height:1.45;margin-top:6px;text-transform:uppercase}
+.bar{height:12px;border-radius:999px;background:#1c2a44;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pur),var(--pink));transition:width .6s}
+.prog{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-top:8px;color:var(--gold)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#101a2e;border:1.5px solid var(--line);color:var(--mut)}
+.dots b.d{background:linear-gradient(135deg,var(--pur),var(--pink));color:#fff;border-color:transparent;animation:pop .4s}
+
+/* sensitivity result (reference style) */
+.rs{border:2px solid #0f6b78;border-radius:26px;background:linear-gradient(160deg,#101a2e,#0b0f1c);padding:18px;box-shadow:0 0 30px rgba(25,240,255,.12)}
+.rs .top{display:flex;align-items:center;gap:12px;color:var(--cy);font-size:26px;font-weight:900;letter-spacing:1px}
+.rs .top svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rs h3{text-align:center;margin:16px 0 14px;font-size:20px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:22px 18px;border-radius:16px;margin-bottom:12px;border:1px solid;font-weight:800;animation:pop .5s backwards}
+.row span{font-size:15px;letter-spacing:.5px;text-transform:uppercase}
+.row b{font-size:26px;color:#fff}
+.r-dpi{background:linear-gradient(90deg,#103a52,#1c2a5a);border-color:#1d5a78;color:var(--cy);margin-bottom:22px}
+.r-0{background:linear-gradient(90deg,#4a1a28,#3a1626);border-color:#7a2a3c;color:#ff9aa6}
+.r-1{background:linear-gradient(90deg,#4a3a1e,#3a2c20);border-color:#7a6224;color:#ffd84a}
+.r-2{background:linear-gradient(90deg,#1c4a3a,#1c3438);border-color:#2a7a54;color:#7dffa8}
+.r-3{background:linear-gradient(90deg,#1c2c66,#1c2650);border-color:#2a4aa0;color:#9ab8ff}
+.r-4{background:linear-gradient(90deg,#34205a,#2a1a50);border-color:#5a2aa0;color:#d4a8ff}
+.r-5{background:linear-gradient(90deg,#14405a,#18324a);border-color:#1d6a88;color:var(--cy)}
+.r-6{background:linear-gradient(90deg,#4a2a14,#3a2418);border-color:#8a4a1c;color:#ffb070}
+.expire{background:linear-gradient(90deg,#3a1a00,#4a2000);border:1px solid var(--red2);color:var(--gold);padding:12px;border-radius:12px;font-weight:800;font-size:13px;text-align:center;margin-bottom:14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.meta span{padding:6px 12px;border-radius:999px;background:#101a2e;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut)}
+.sub{color:var(--mut);font-size:12px;text-align:center;margin-top:6px}
+
+/* calc */
+.big{font-size:34px;font-weight:900;text-align:center;margin:10px 0;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pkg div{background:#101a2e;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:13px;cursor:pointer}
+.pkg div:active{background:#1b2a4a}
+.pkg small{display:block;color:var(--gold);font-size:12px}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.contact b{display:block;font-size:16px;letter-spacing:1px}
+.contact small{color:var(--mut)}
+.contact a{padding:10px 14px;border-radius:10px;background:#1fa855;color:#fff;font-weight:800;text-decoration:none;font-size:13px}
+
+/* text generator */
+.tin{width:100%;padding:22px 16px;border-radius:22px;border:2.5px solid #14909a;background:#000;color:#fff;font-size:17px;outline:none}
+.tin:focus{border-color:var(--cy)}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:12px 18px;border-radius:14px;border:1.5px solid #2a3550;background:#0a0f1b;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.cat.on{border-color:#ff5a5a;background:rgba(255,90,90,.15);color:#ff8a8a}
+.sty{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;margin-top:10px;background:var(--card);border:1px solid #1c2538;border-radius:16px;animation:pop .3s}
+.sty span{word-break:break-all;font-size:18px}
+.sty button{flex:none;width:46px;height:46px;border:0;background:rgba(25,240,255,.1);color:var(--cy);border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.sty button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* HUD library */
+.fchips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fc{flex:none;padding:13px 20px;border-radius:16px;border:0;background:#1b2234;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.fc.on{background:var(--cy);color:#001;box-shadow:0 0 16px rgba(25,240,255,.4)}
+.hc{background:var(--card);border:1px solid #14424a;border-radius:20px;overflow:hidden;margin-bottom:16px;animation:pop .35s}
+.hc .im{position:relative;height:150px;background:#000}
+.hc .im img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hc .im i{position:absolute;left:14px;top:14px;font-style:normal;background:var(--cy);color:#001;font-weight:900;padding:7px 14px;border-radius:12px;font-size:14px}
+.hc .bd{padding:16px}
+.hc h4{margin:0 0 6px;font-size:20px}
+.hc p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.code{display:flex;gap:10px}
+.code div{flex:1;padding:15px;border-radius:12px;background:#111a28;color:var(--cy);font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all;display:flex;align-items:center}
+.code button{flex:none;width:76px;border:0;border-radius:12px;background:linear-gradient(135deg,#0aa5c0,#2563eb);color:#fff;cursor:pointer;display:grid;place-items:center}
+.code button svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2}
+.code a{flex:1}
+
+/* combos */
+.seg{display:flex;background:#0a0f1b;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:800;padding:11px;border-radius:10px;font-size:14px;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,var(--pur),var(--pink));color:#fff}
+.cb{background:var(--card);border:1px solid #2a1a2e;border-radius:26px;padding:22px;margin-bottom:18px;animation:pop .35s}
+.cb h4{margin:0 0 10px;font-size:23px}
+.cb p{margin:0 0 14px;color:var(--mut);font-size:16px;line-height:1.5}
+.tg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tg span{padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.tg span:first-child{background:#3a1850;color:#e060ff}
+.tg span:last-child{background:#1c4034;color:#4cf0a0}
+.team{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-bottom:18px}
+.team div{font-weight:800;font-size:15px}
+.team i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-top:10px;font-style:normal;font-size:13px;font-weight:800;border:2px solid}
+.team i.A{border-color:#ff5a5a;color:#ff5a5a}
+.team i.P{border-color:#3a7aff;color:#3a7aff}
+.bs{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.65);display:flex;align-items:flex-end}
+.bs .sheet{width:100%;max-width:520px;margin:0 auto;max-height:88vh;overflow-y:auto;background:#101828;border:2px solid #6b2a5a;border-radius:28px 28px 0 0;padding:14px 20px 28px;animation:sheet .3s}
+.bs .grab{width:64px;height:6px;border-radius:9px;background:#6a7080;margin:0 auto 18px}
+.bs .hd{display:flex;justify-content:space-between;align-items:center}
+.bs h3{margin:0;font-size:26px}
+.bs .x{width:42px;height:42px;border-radius:50%;border:2px solid #8a90a0;background:transparent;color:#cbd;font-size:20px;cursor:pointer}
+.bs h5{color:var(--cy);font-size:20px;margin:18px 0 12px}
+.ab{background:#080c14;border:1.5px solid #2a3040;border-radius:22px;padding:18px;margin-bottom:14px}
+.ab .t{display:flex;justify-content:space-between;align-items:center}
+.ab b{font-size:23px}
+.ab em{font-style:normal;font-size:15px;font-weight:700;padding:6px 16px;border-radius:999px;border:2px solid}
+.ab em.A{color:#ff5a5a;border-color:#ff5a5a;background:rgba(255,90,90,.12)}
+.ab em.P{color:#5a8aff;border-color:#3a6aff;background:rgba(58,106,255,.12)}
+.ab h6{margin:12px 0 6px;color:#ffee00;font-size:18px}
+.ab p{margin:0;color:#b8bfcc;font-size:16px;line-height:1.5}
+.cl{display:flex;justify-content:space-between;gap:10px}
+.note{color:var(--mut);font-size:12px;text-align:center;margin:6px 0 16px}
+
+/* referral */
+.codebox{font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:900;text-align:center;padding:14px;border-radius:12px;background:#000;border:1.5px dashed var(--cy);color:var(--gold);word-break:break-all}
+.ring{width:130px;height:130px;margin:10px auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900}
+.unl{margin-top:12px;padding:10px;border-radius:12px;background:#1c4034;color:#4cf0a0;font-weight:800;text-align:center;font-size:14px}
+.mut{color:var(--mut);font-size:13px}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(8,12,22,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav button{position:relative;flex:1;height:54px;border:0;background:transparent;color:#6a7690;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:16px;transition:.25s;font-size:10.5px;font-weight:700}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#b070ff;background:rgba(160,100,255,.14)}
+nav button.mid{flex:none;width:64px;height:64px;border-radius:50%;margin:-26px 4px 0;color:#fff;background:linear-gradient(135deg,#c01020,#ff4a2a);box-shadow:0 0 22px rgba(255,42,42,.6);animation:pulseG 2.4s infinite;gap:0}
+nav button.mid svg{width:28px;height:28px}
+nav button.mid span{display:none}
+nav button .lk{position:absolute;top:2px;right:10px;width:13px;height:13px;color:var(--gold)}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88);backdrop-filter:blur(6px)}
+.ov .box{width:100%;max-width:380px;text-align:center;background:linear-gradient(160deg,#141c34,#0b1020);border:1.5px solid var(--red);border-radius:20px;padding:22px;box-shadow:0 0 40px rgba(255,42,74,.4);animation:pop .35s}
+.ov h3{margin:6px 0 10px;font-size:18px}
+.ov p{color:#d0d8ea;font-size:14px;margin:0 0 16px;line-height:1.5}
+.ov .btn+.btn{margin-top:10px}
+#gate{z-index:200;flex-direction:column;background:radial-gradient(70% 50% at 50% 0%,#5a0d24,#0b1020 70%)}
+#gate img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--red);animation:pulse 2.2s infinite,float 3s infinite}
+.spinner{width:64px;height:64px;border-radius:50%;border:6px solid #1c2a44;border-top-color:var(--red);border-right-color:var(--red2);animation:spin .8s linear infinite;margin:6px auto 14px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);z-index:300;background:#fff;color:#000;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;font-size:13px;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+
+<!-- ============ GATE ============ -->
+<div id="gate" class="ov hidden">
+  <img src="/cindigo.jpg" alt="CINDIGO">
+  <div class="box" style="margin-top:22px">
+    <h3>JOIN MY WHATSAPP CHANNEL FIRST</h3>
+    <p>To access the website, join the CINDIGO channel first. Tap the button, join, then come back here.</p>
+    <button class="btn green" id="gateBtn">JOIN CHANNEL</button>
+  </div>
+</div>
+
+<header>
+  <div class="brand"><img class="logo" src="/cindigo.jpg" alt=""><b>CINDIGO</b></div>
+  <button class="joinbtn" id="menuJoin">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+    JOIN CHANNEL
+  </button>
+</header>
+
+<main>
+<!-- ============ STYLISH TEXT ============ -->
+<section class="tab" id="tab-text">
+  <div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></div><h1 class="grad">STYLISH TEXT GENERATOR</h1></div>
+  <input class="tin" id="txtIn" placeholder="Type your name or any text here..." maxlength="24">
+  <div class="cats" id="cats"></div>
+  <div id="txtOut"></div>
+</section>
+
+<!-- ============ CUSTOM HUD ============ -->
+<section class="tab" id="tab-hud">
+  <div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="10" rx="2"/><path d="M8 18h4M10 14v4"/><rect x="16" y="10" width="5" height="10" rx="1.5"/></svg></div><div><h1>CUSTOM HUD</h1><p>Creators HUD Library</p></div></div>
+  <div class="fchips" id="fchips"></div>
+  <div id="hudList"></div>
+</section>
+
+<!-- ============ SENSI ============ -->
+<section class="tab on" id="tab-sensi">
+  <div class="hero"><img src="/cindigo.jpg" alt="CINDIGO.EXE"><div class="tag">CINDIGO.EXE</div></div>
+  <div class="drop">DROP YOUR DEVICE DETAILS TO GET YOUR SENSI ↓</div>
+
+  <div id="formView">
+    <div class="card" style="margin-top:6px">
+      <label class="l">PHONE NAME</label>
+      <input class="in" id="phone" placeholder="e.g. Tecno Spark 10" autocomplete="off" maxlength="40">
+      <div id="sug" class="sug hidden"></div>
+      <div id="found" class="ok hidden"></div>
+      <div id="nf" class="notfound hidden">
+        <p>Sorry, your device is not here 😔</p>
+        <a class="btn" id="reqBtn" target="_blank" rel="noopener">REQUEST TO ADD IT</a>
+      </div>
+    </div>
+    <div class="card">
+      <label class="l">STORAGE</label>
+      <div class="chips" id="storage"></div>
+    </div>
+    <div class="card">
+      <label class="l">AGE</label>
+      <input class="in" id="age" type="number" inputmode="numeric" min="5" max="70" placeholder="Your age">
+    </div>
+    <button class="btn gen" id="genBtn" style="margin-top:16px" disabled>GENERATE</button>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <div class="expire" style="margin-top:14px">⏳ This sensi will expire in the next 2 days come back and generate another one free</div>
+    <div class="rs">
+      <div class="top"><svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/><path d="M7 6h10a5 5 0 0 1 4.8 6.400l-1 3.400A3 3 0 0 1 15.900 17l-1.100-1.700H9.200L8.100 17A3 3 0 0 1 3.200 15.800l-1-3.400A5 5 0 0 1 7 6z"/></svg>SENSITIVITY</div>
+      <h3 id="resTitle"></h3>
+      <div class="meta" id="resMeta"></div>
+      <div id="resRows"></div>
+      <div class="sub" id="resLeft"></div>
+    </div>
+    <button class="btn ghost" id="againBtn" style="margin-top:14px">GENERATE FOR ANOTHER DEVICE</button>
+  </div>
+</section>
+
+<!-- ============ DIAMOND ============ -->
+<section class="tab" id="tab-calc">
+  <div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg></div><div><h1>DIAMOND</h1><p>Calculator • 100 💎 = ₦900</p></div></div>
+  <div class="card" style="margin-top:0">
+    <label class="l">NUMBER OF DIAMONDS</label>
+    <input class="in" id="dIn" type="number" inputmode="numeric" placeholder="e.g. 520" min="0">
+    <div class="big" id="dOut">₦0</div>
+    <label class="l">OR: HOW MUCH DO YOU HAVE (₦)?</label>
+    <input class="in" id="nIn" type="number" inputmode="numeric" placeholder="e.g. 5000" min="0">
+    <div class="big" id="nOut" style="font-size:26px">0 💎</div>
+    <div class="pkg" id="pk"></div>
+  </div>
+  <a class="btn" href="https://top-up-4-info-players.netlify.app/" target="_blank" rel="noopener" style="margin-top:14px">DAY TOP UP HERE NOW 💎</a>
+  <div class="contact"><div><small>CHAT CINDIGO</small><b>08050890977</b></div><a id="waNum" target="_blank" rel="noopener">WhatsApp</a></div>
+</section>
+
+<!-- ============ COMBOS ============ -->
+<section class="tab" id="tab-combos">
+  <div class="ph pk"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg></div><div><h1>SKILL COMBOS</h1><p>Meta Character Builds</p></div></div>
+  <div class="seg"><button class="on" id="segC">Best Combos</button><button id="segH">All Characters</button></div>
+  <div id="comboList"></div>
+  <div id="charList" class="hidden"></div>
+  <div class="note">Ability numbers can change with game updates. Check in-game after a patch.</div>
+</section>
+
+<!-- ============ REFERRAL ============ -->
+<section class="tab" id="tab-ref">
+  <div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M19 8v6M16 11h6"/></svg></div><div><h1>REFERRAL</h1><p>3 referrals = 1 hour access</p></div></div>
+  <div class="card" style="text-align:center;margin-top:0">
+    <div class="ring">
+      <svg width="130" height="130"><circle cx="65" cy="65" r="56" fill="none" stroke="#1c2a44" stroke-width="10"/><circle id="ringC" cx="65" cy="65" r="56" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352" style="transition:stroke-dashoffset .8s"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#a31fd0"/><stop offset="1" stop-color="#19f0ff"/></linearGradient></defs></svg>
+      <b id="refCount">0/3</b>
+    </div>
+    <div class="unl hidden" id="unlBox"></div>
+    <label class="l" style="margin-top:14px">YOUR REFERRAL CODE</label>
+    <div class="codebox" id="myCode">Loading…</div>
+    <div class="mut" id="myLink" style="margin-top:10px;word-break:break-all"></div>
+    <button class="btn" id="copyRef" style="margin-top:14px">COPY MY REFERRAL</button>
+    <button class="btn ghost" id="refresh" style="margin-top:10px;font-size:12px;padding:11px">REFRESH COUNT</button>
+  </div>
+  <div class="card mut">Send your link to friends. Each new person who opens it gives you +1 referral. With 3 referrals, tap a locked page to use them and unlock Stylish, HUD and Combos for 1 hour. Your referrals go back down after you use them.</div>
+</section>
+</main>
+
+<nav id="nav"></nav>
+
+<div id="shareOv" class="ov hidden" style="z-index:90"><div class="spop">
+  <div id="shareView">
+    <div class="notice">
+      <h2>SHARE TO 7 FF GROUPS TO GET YOUR SENSITIVITY</h2>
+      <p class="red">YOU SHARING MAKE US KEEP THIS CONTENT FREE</p>
+      <small>NOTE &gt; FAKE SHARES WILL BE DETECTED AND YOU WILL ALSO GET A FAKE SENSITIVITY OR YOU WILL NOT GET ACCESS</small>
+      <small>DON'T SHARE TO 1 GROUP OR PERSON 2 TIMES TO AVOID GETTING FAKE SENSI</small>
+    </div>
+    <div class="card">
+      <div class="meta" id="shareMeta" style="margin-bottom:0"></div>
+      <div class="dots" id="dots"></div>
+      <div class="bar"><i id="barI"></i></div>
+      <div class="prog"><span id="progTxt">0 / 7 SHARES</span><span id="devTxt"></span></div>
+    </div>
+    <button class="btn gen dim" id="shareBtn" style="margin-top:14px">SHARE (5)</button>
+    <button class="btn ghost" id="resetBtn" style="margin-top:10px;font-size:12px;padding:11px">CHANGE DEVICE</button>
+  </div>
+
+</div></div>
+<!-- first visit: referral code question -->
+<div id="refAsk" class="ov hidden" style="z-index:110"><div class="box">
+  <h3>🎁 Do you have a referral code?</h3>
+  <p id="askP">If a friend gave you a code, enter it so they get credit.</p>
+  <div id="askYesBox" class="hidden" style="margin-bottom:12px">
+    <input class="in" id="askCode" placeholder="CINDIGO-CODE-INFO-123456" autocomplete="off" autocapitalize="characters" style="text-align:center;font-size:14px">
+    <button class="btn" id="askApply" style="margin-top:10px">APPLY CODE</button>
+  </div>
+  <div id="askBtns"><button class="btn green" id="askYes">YES, I HAVE ONE</button><button class="btn ghost" id="askNo">NO, SKIP</button></div>
+</div></div>
+<!-- lock / unlock modals -->
+<div id="lockOv" class="ov hidden"><div class="box">
+  <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ffc46b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  <h3>You need at least 3 referrals to use this</h3>
+  <p id="lockInfo"></p>
+  <button class="btn" id="lockCopy">COPY MY REFERRAL</button>
+  <button class="btn ghost" id="lockCancel">CANCEL</button>
+</div></div>
+<div id="unlockOv" class="ov hidden"><div class="box">
+  <h3>🔓 Unlock for 1 hour?</h3>
+  <p>This uses 3 of your referrals. Stylish, HUD and Combos open for 1 hour, then lock again.</p>
+  <button class="btn green" id="unlockGo">UNLOCK NOW</button>
+  <button class="btn ghost" id="unlockCancel">CANCEL</button>
+</div></div>
+<div id="msgOv" class="ov hidden"><div class="box"><h3 id="msgT"></h3><p id="msgP"></p><button class="btn" id="msgOk">OK</button></div></div>
+<div id="loadOv" class="ov hidden"><div class="box"><div class="spinner"></div><h3 id="loadT">Counting your share…</h3><p id="loadP" style="margin:0">Please wait</p></div></div>
+<div id="bsOv" class="bs hidden"><div class="sheet" id="bsBody"></div></div>
+<div id="toast"></div>
+
+<script>
+/* CREATORS HUD LIBRARY
+   Add your own HUD codes here. Each item:
+   { name, fingers (2-6), desc, code, img }
+   - code: paste the real HUD code. If code is "" the card shows a REQUEST button
+     that opens your WhatsApp DM instead of a copy button.
+   - img: picture for the card (default is your CINDIGO picture). */
+window.HUDS = [
+  { name: "CINDIGO 2 Finger HUD",  fingers: 2, desc: "Classic two-finger layout for easy control and comfort", code: "" },
+  { name: "CINDIGO Beginner HUD",  fingers: 2, desc: "Big buttons, simple layout for new players", code: "" },
+  { name: "CINDIGO Rusher HUD",    fingers: 3, desc: "Perfect for aggressive rushers with quick scope access", code: "" },
+  { name: "CINDIGO Sniper HUD",    fingers: 3, desc: "Optimized for long-range precision shooting", code: "" },
+  { name: "CINDIGO Balanced HUD",  fingers: 3, desc: "Balanced layout with every control within reach", code: "" },
+  { name: "CINDIGO 4 Finger HUD",  fingers: 4, desc: "Fast movement and accurate shooting at the same time", code: "" },
+  { name: "CINDIGO CS HUD",        fingers: 4, desc: "Clash Squad layout with quick gloo wall and heal buttons", code: "" },
+  { name: "CINDIGO Pro HUD",       fingers: 4, desc: "Advanced layout for ranked pushes", code: "" },
+  { name: "CINDIGO 5 Finger HUD",  fingers: 5, desc: "Pro claw layout, all controls accessible", code: "" },
+  { name: "CINDIGO Claw HUD",      fingers: 5, desc: "Smooth claw setup for fast flicks", code: "" },
+  { name: "CINDIGO 6 Finger HUD",  fingers: 6, desc: "Maximum control layout for tablet and big-screen players", code: "" },
+  { name: "CINDIGO Tablet HUD",    fingers: 6, desc: "Spread out layout made for tablets", code: "" }
+];
+
+</script>
+<script>
+/* CHARACTER LIBRARY + BEST COMBOS
+   Free Fire lets you equip 1 ACTIVE (A) + 3 PASSIVE (P) skills.
+   Ability numbers change with game updates, so check in-game when a patch drops.
+   To add a character: add a line to CHARS. To add a combo: add to COMBOS
+   (first name in "team" should be the Active character). */
+window.CHARS = [
+  ["Alok", "A", "Drop the Beat", "Creates a 5m aura that restores 5 HP/s for 10s and increases movement speed by 15%. Cooldown: 45s."],
+  ["Chrono", "A", "Time Turner", "Creates a force field that blocks incoming damage and boosts your speed while you stand in it."],
+  ["K", "A", "Master of All", "Switch between Jiujitsu mode (turns EP into HP) and Psychology mode (restores EP over time)."],
+  ["A124", "A", "Thrill of Battle", "Converts EP into HP on demand so you can heal quickly in a fight."],
+  ["Wukong", "A", "Camouflage", "Turn into a bush to hide from enemies and ambush them."],
+  ["Skyler", "A", "Riptide Rhythm", "Releases a sonic wave that destroys gloo walls and restores HP for each wall destroyed."],
+  ["Steffie", "A", "Painted Refuge", "Sprays a graffiti zone that reduces explosive damage taken inside it."],
+  ["Clu", "A", "Tracking Trail", "Reveals enemies in front of you within range so you can plan your push."],
+  ["Joseph", "A", "Nutty Movement", "Boosts movement speed for a short time, great for fast rotations and rushes."],
+  ["Dimitri", "A", "Healing Heartbeat", "Creates a healing zone that restores HP to you and nearby teammates."],
+  ["Thiva", "A", "Vital Vibes", "Restores HP to nearby teammates over time."],
+  ["Kenta", "A", "Swordsman's Honor", "Switch to a defensive stance that blocks damage coming from the front."],
+  ["Jota", "P", "Sustained Raids", "When using guns, hitting an enemy recovers HP. Knocking down an enemy recovers 20% max HP. Cooldown: 5s."],
+  ["Kapella", "P", "Healing Song", "Increases healing item effects by 20% and reduces healing time by 20%. Increases teammate revival speed by 20%."],
+  ["Luqueta", "P", "Hat Trick", "Each kill raises your max HP for the rest of the match, up to a cap."],
+  ["Kelly", "P", "Dash", "Increases sprint speed so you can reposition faster."],
+  ["D-Bee", "P", "Bullet Beats", "Moving improves your accuracy, so strafing fights are stronger."],
+  ["Hayato", "P", "Bushido", "Armor penetration goes up as your max HP goes down, so you hit harder when low."],
+  ["Dasha", "P", "Partying On", "Reduces fall damage and recoil build-up."],
+  ["Moco", "P", "Hacker's Eye", "Tags enemies you shoot and shares their position with teammates."],
+  ["Laura", "P", "Sharp Shooter", "Improves your accuracy while scoped in."],
+  ["Rafael", "P", "Dead Silent", "Silences sniper and marksman rifle shots and keeps your position hidden after a hit."],
+  ["Notora", "P", "Racer's Blessing", "Improves driving: faster vehicles and extra protection while inside them."],
+  ["Misha", "P", "Afterburner", "Raises vehicle speed when you start driving."],
+  ["Nikita", "P", "Firearm Expert", "Speeds up SMG reloading."],
+  ["Maxim", "P", "Gluttony", "Cuts the time needed to use healing items."],
+  ["Antonio", "P", "Gangster's Spirit", "Gives extra EP at the start of each round."],
+  ["Caroline", "P", "Agility", "Boosts movement speed while you hold a shotgun."],
+  ["Andrew", "P", "Armor Specialist", "Reduces the damage you take while wearing armor."],
+  ["Olivia", "P", "Healing Touch", "Teammates you revive come back with extra HP."],
+  ["Paloma", "P", "Arms Dealer", "Carry extra AR and SCAR ammo."],
+  ["Jai", "P", "Raging Reload", "Your AR reloads automatically after a kill."],
+  ["Alvaro", "P", "Art of Demolition", "Increases explosive weapon damage."],
+  ["Shirou", "P", "Damage Delivered", "Marks enemies who hurt you and deals extra damage back to them."]
+];
+
+window.COMBOS = [
+  { name: "Unlimited HP Combo", desc: "The ultimate healing combination for aggressive players who want maximum survivability in extended fights.", tags: ["Aggressive Rusher", "Excellent"], team: ["Alok", "Jota", "Kapella", "Luqueta"] },
+  { name: "Rush King Combo", desc: "Perfect combo for aggressive players who like close-range rush and fast fights.", tags: ["Hyper Rush", "Deadly"], team: ["Kenta", "D-Bee", "Jota", "Kelly"] },
+  { name: "Sniper Assassin Combo", desc: "Best combo for long-range domination with silent shots and enemy tracking.", tags: ["Long Range", "Elite"], team: ["Clu", "Rafael", "Laura", "Moco"] },
+  { name: "Tank Defense Combo", desc: "Soak up damage, heal back and hold your position in tough fights.", tags: ["Defender", "Strong"], team: ["Chrono", "Andrew", "Hayato", "Kapella"] },
+  { name: "Squad Healer Combo", desc: "Keeps the whole squad topped up and revives teammates quickly.", tags: ["Support", "Excellent"], team: ["Dimitri", "Olivia", "Kapella", "Maxim"] },
+  { name: "Speed Rotator Combo", desc: "Move first, take the best position and out-run the zone.", tags: ["Fast Mover", "Strong"], team: ["Joseph", "Kelly", "D-Bee", "Dasha"] },
+  { name: "Endless EP Combo", desc: "Lots of EP to convert into HP, so you keep fighting.", tags: ["Sustain", "Elite"], team: ["A124", "Antonio", "Jota", "Luqueta"] },
+  { name: "Stealth Ambusher Combo", desc: "Hide, tag the enemy and hit them before they see you.", tags: ["Ambush", "Deadly"], team: ["Wukong", "Moco", "Rafael", "Jota"] },
+  { name: "Clash Squad Pro Combo", desc: "Break gloo walls, heal fast and keep the pressure on in CS rounds.", tags: ["Clash Squad", "Excellent"], team: ["Skyler", "Jai", "Jota", "Dasha"] },
+  { name: "Shotgun Beast Combo", desc: "Fast close-range pushes with a shotgun in your hands.", tags: ["Close Range", "Deadly"], team: ["Joseph", "Caroline", "Kelly", "Jota"] },
+  { name: "AR Controller Combo", desc: "Steady AR fights with extra ammo and auto reloads.", tags: ["Mid Range", "Strong"], team: ["Alok", "Jai", "Paloma", "Dasha"] },
+  { name: "SMG Wall Pusher Combo", desc: "Push walls and fight up close with fast SMG reloads.", tags: ["Wall Push", "Strong"], team: ["Steffie", "Nikita", "D-Bee", "Kelly"] },
+  { name: "Explosive Specialist Combo", desc: "Grenades and launchers hit harder while you take less blast damage.", tags: ["Explosives", "Solid"], team: ["Steffie", "Alvaro", "Hayato", "Antonio"] },
+  { name: "Zone Runner Combo", desc: "Vehicles and sprinting to cross the map quickly.", tags: ["Driver", "Solid"], team: ["Joseph", "Notora", "Misha", "Kelly"] },
+  { name: "Revenge Fighter Combo", desc: "Punish anyone who hits you and heal off the trade.", tags: ["Counter", "Strong"], team: ["Kenta", "Shirou", "Jota", "Luqueta"] }
+];
+
+</script>
+<script>
+/* =================== CONFIG (edit here) =================== */
+var CFG = {
+  SITE_URL: "https://sensicindigo.netlify.app",
+  CHANNEL: "https://whatsapp.com/channel/0029VbCsF8DHrDZd00lX4G3P",
+  WA_NUMBER: "2348050890977",
+  SHARES_NEEDED: 7,
+  MIN_SHARE_SECONDS: 5,
+  REFS_NEEDED: 3,
+  PRICE_PER_100: 900,
+  EXPIRE_HOURS: 48,
+  LOCKED_TABS: ["text", "hud", "combos"],
+  STORAGES: ["16GB", "32GB", "64GB", "128GB", "256GB", "512GB", "1TB"]
+};
+/* ========================================================== */
+
+var $ = function (s) { return document.querySelector(s); };
+var LS = {
+  get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("show"); }, 2200); }
+function show(sel) { $(sel).classList.remove("hidden"); }
+function hide(sel) { $(sel).classList.add("hidden"); }
+function msgBox(title, text, cb) { $("#msgT").textContent = title; $("#msgP").textContent = text; show("#msgOv"); $("#msgOk").onclick = function () { hide("#msgOv"); if (cb) cb(); }; }
+function copyText(t) {
+  return (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () {
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} ta.remove();
+  });
+}
+function api(path, opts) { return fetch(path, opts).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }); }
+function waDM(text) { return "https://wa.me/" + CFG.WA_NUMBER + "?text=" + encodeURIComponent(text); }
+var COPYSVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';
+
+/* =================== EMBERS =================== */
+(function () {
+  var c = $("#embers"), x = c.getContext("2d"), P = [], W, H;
+  function rs() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  rs(); addEventListener("resize", rs);
+  for (var i = 0; i < 40; i++) P.push({ x: Math.random() * 2000, y: Math.random() * 2000, r: Math.random() * 2 + .5, s: Math.random() * .8 + .3, d: Math.random() * 2 });
+  (function loop() {
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i]; p.y -= p.s; p.x += Math.sin((p.y + p.d * 50) / 40) * .4;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      x.beginPath(); x.arc(p.x % W, p.y, p.r, 0, 7);
+      x.fillStyle = "rgba(255," + (80 + p.d * 60 | 0) + ",60," + (.2 + p.r / 6) + ")"; x.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+function confetti() {
+  var c = document.createElement("canvas"); c.style.cssText = "position:fixed;inset:0;z-index:250;pointer-events:none"; c.width = innerWidth; c.height = innerHeight;
+  document.body.appendChild(c); var x = c.getContext("2d"), P = [], cols = ["#ff2a4a", "#ff6a00", "#ffc46b", "#19f0ff", "#fff"];
+  for (var i = 0; i < 90; i++) P.push({ x: innerWidth / 2, y: innerHeight / 2, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 3, c: cols[i % 5], s: Math.random() * 6 + 3 });
+  var t = 0; (function f() {
+    x.clearRect(0, 0, c.width, c.height);
+    P.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .35; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s); });
+    if (++t < 100) requestAnimationFrame(f); else c.remove();
+  })();
+}
+
+/* =================== GATE =================== */
+function openChannel() { window.open(CFG.CHANNEL, "_blank"); }
+function checkGate() {
+  if (LS.get("cx_joined", false)) { hide("#gate"); return; }
+  var left = LS.get("cx_left", 0);
+  if (left && Date.now() - left > 3000) { LS.set("cx_joined", true); LS.del("cx_left"); hide("#gate"); toast("Welcome 🔥"); return; }
+  show("#gate");
+}
+$("#gateBtn").onclick = function () { LS.set("cx_left", Date.now()); openChannel(); };
+$("#menuJoin").onclick = openChannel;
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) { if (S && S.pending && !S.hiddenAt) { S.hiddenAt = Date.now(); saveS(); } }
+  else { checkGate(); onReturnFromShare(); }
+});
+checkGate();
+
+/* =================== NAV + LOCKS =================== */
+var ICONS = {
+  text: '<svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>',
+  hud: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+  sensi: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  calc: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg>',
+  combos: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></svg>',
+  ref: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M19 8v6M16 11h6"/></svg>'
+};
+var LABELS = { text: "Stylish", hud: "HUD", sensi: "Sensi", calc: "Diamond", combos: "Combos", ref: "Refer" };
+var LOCKI = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+var ORDER = ["text", "hud", "sensi", "calc", "combos", "ref"];
+var cur = "sensi";
+var REF = LS.get("cx_ref", { code: "", count: 0, unlockUntil: 0 });
+var skew = LS.get("cx_skew", 0); // server clock minus phone clock
+function nowS() { return Date.now() + skew; }
+function isUnlocked() { return REF.unlockUntil > nowS(); }
+function isLocked(t) { return CFG.LOCKED_TABS.indexOf(t) > -1 && !isUnlocked(); }
+function buildNav() {
+  var n = $("#nav"); n.innerHTML = "";
+  ORDER.forEach(function (t) {
+    var b = document.createElement("button");
+    b.className = (t === cur ? "on " : "") + (t === "sensi" ? "mid" : "");
+    b.innerHTML = ICONS[t] + "<span>" + LABELS[t] + "</span>" + (isLocked(t) ? LOCKI : "");
+    b.setAttribute("aria-label", LABELS[t]);
+    b.onclick = function () { go(t); };
+    n.appendChild(b);
+  });
+}
+function go(t) {
+  if (isLocked(t)) {
+    pendingTab = t;
+    if (REF.count >= CFG.REFS_NEEDED) show("#unlockOv"); else openLock();
+    return;
+  }
+  cur = t;
+  document.querySelectorAll(".tab").forEach(function (s) { s.classList.remove("on"); });
+  $("#tab-" + t).classList.add("on");
+  buildNav(); scrollTo({ top: 0, behavior: "smooth" });
+}
+var pendingTab = null;
+function openLock() {
+  var need = CFG.REFS_NEEDED - REF.count;
+  $("#lockInfo").textContent = "You have " + REF.count + "/" + CFG.REFS_NEEDED + " referrals. Get " + need + " more by sharing your link. Using them unlocks Stylish, HUD and Combos for 1 hour.";
+  show("#lockOv");
+}
+$("#lockCancel").onclick = function () { hide("#lockOv"); };
+$("#lockCopy").onclick = function () { copyRef(); hide("#lockOv"); };
+$("#unlockCancel").onclick = function () { hide("#unlockOv"); };
+$("#unlockGo").onclick = function () {
+  hide("#unlockOv");
+  callRef("redeem").then(function () {
+    if (isUnlocked()) { toast("Unlocked for 1 hour 🔓"); if (pendingTab) go(pendingTab); }
+    else toast("Could not unlock, try again");
+  });
+};
+// re-lock automatically when the hour ends
+setInterval(function () {
+  paintUnlock();
+  if (CFG.LOCKED_TABS.indexOf(cur) > -1 && !isUnlocked()) {
+    toast("Access ended. Locked again 🔒"); go("sensi");
+  } else buildNav();
+}, 15000);
+
+/* =================== REFERRAL =================== */
+function deviceId() {
+  var d = LS.get("cx_did", "");
+  if (!d) {
+    d = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(16) + Math.random().toString(16).slice(2) + "xxxxxxxx")).replace(/[^a-zA-Z0-9-]/g, "");
+    LS.set("cx_did", d);
+  }
+  return d;
+}
+function refLink() { return CFG.SITE_URL + "/refer/" + REF.code; }
+function copyRef() { if (!REF.code) { toast("Still loading, try again"); return; } copyText(refLink()).then(function () { toast("Referral link copied ✔"); }); }
+function paintUnlock() {
+  var b = $("#unlockBox") || $("#unlBox");
+  if (isUnlocked()) { var m = Math.ceil((REF.unlockUntil - nowS()) / 60000); b.textContent = "🔓 Unlocked • " + m + " min left"; b.classList.remove("hidden"); }
+  else b.classList.add("hidden");
+}
+function paintRef() {
+  $("#myCode").textContent = REF.code || "Loading…";
+  $("#myLink").textContent = REF.code ? refLink() : "";
+  $("#refCount").textContent = REF.count + "/" + CFG.REFS_NEEDED;
+  $("#ringC").style.strokeDashoffset = 352 * (1 - Math.min(1, REF.count / CFG.REFS_NEEDED));
+  paintUnlock(); buildNav();
+}
+function incomingRef() {
+  var m = decodeURIComponent(location.pathname).match(/\/refer[ -]?code\/([A-Za-z0-9-]+)|\/refer\/([A-Za-z0-9-]+)/i);
+  var c = m ? (m[1] || m[2]).toUpperCase() : "";
+  if (c) { LS.set("cx_refby", c); try { history.replaceState(null, "", "/"); } catch (e) {} }
+  return LS.get("cx_refby", "");
+}
+function callRef(action, extra) {
+  var ref = extra && extra.ref !== undefined ? extra.ref : incomingRef();
+  return api("/api/referral", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ did: deviceId(), ref: ref, strict: !!(extra && extra.strict), action: action || "status" }) })
+    .then(function (r) {
+      skew = r.now - Date.now(); LS.set("cx_skew", skew);
+      REF = { code: r.code, count: r.count, unlockUntil: r.unlockUntil || 0 }; LS.set("cx_ref", REF); paintRef(); return r;
+    }).catch(function (e) { paintRef(); if (extra && extra.strict) throw e; });
+}
+$("#copyRef").onclick = copyRef;
+$("#refresh").onclick = function () { callRef().then(function () { toast("Updated: " + REF.count + "/" + CFG.REFS_NEEDED); }); };
+
+/* =================== SENSI: form =================== */
+var S = LS.get("cx_sensi", null);
+var picked = { device: "", storage: "", age: "" };
+var searchT;
+$("#reqBtn").href = waDM("hi CINDIGO PLEASE ADD MY DEVICE IN THE NEXT SENSI UPDATES");
+$("#waNum").href = waDM("Hi CINDIGO");
+
+function fillSug(list, title) {
+  var s = $("#sug"); s.innerHTML = "";
+  if (title) { var h = document.createElement("h6"); h.textContent = title; s.appendChild(h); }
+  list.forEach(function (n) { var d = document.createElement("div"); d.textContent = n; d.onclick = function () { choose(n); }; s.appendChild(d); });
+  show("#sug");
+}
+$("#phone").addEventListener("focus", function () {
+  if (this.value.trim() || picked.device) return;
+  api("/api/devices?popular=1").then(function (r) { if (!$("#phone").value.trim()) { hide("#nf"); fillSug(r.results, "POPULAR IN NIGERIA 🇳🇬"); } }).catch(function () {});
+});
+$("#phone").addEventListener("input", function () {
+  picked.device = ""; refreshForm(); hide("#found");
+  clearTimeout(searchT);
+  var q = this.value.trim();
+  if (q.length < 1) { hide("#sug"); hide("#nf"); $("#phone").dispatchEvent(new Event("focus")); return; }
+  searchT = setTimeout(function () { search(q); }, 150);
+});
+function search(q) {
+  api("/api/devices?q=" + encodeURIComponent(q)).then(function (r) {
+    if ($("#phone").value.trim() !== q) return;
+    if (r.exact) { choose(r.exact); return; }
+    if (!r.results.length) { hide("#sug"); if (q.length >= 3) show("#nf"); return; }
+    hide("#nf"); fillSug(r.results);
+  }).catch(function () { toast("Network problem, try again"); });
+}
+function choose(name) {
+  picked.device = name; $("#phone").value = name;
+  hide("#sug"); hide("#nf"); $("#found").textContent = "✔ Device found"; show("#found"); refreshForm();
+}
+function buildStorage() {
+  var box = $("#storage"); box.innerHTML = "";
+  CFG.STORAGES.forEach(function (s) {
+    var c = document.createElement("div"); c.className = "chip" + (picked.storage === s ? " sel" : ""); c.textContent = s;
+    c.onclick = function () { picked.storage = s; box.querySelectorAll(".chip").forEach(function (x) { x.classList.toggle("sel", x === c); }); refreshForm(); };
+    box.appendChild(c);
+  });
+}
+$("#age").addEventListener("input", function () { picked.age = this.value; refreshForm(); });
+function refreshForm() {
+  var a = parseInt(picked.age, 10);
+  $("#genBtn").disabled = !(picked.device && picked.storage && a >= 5 && a <= 70);
+}
+
+/* =================== SENSI: share flow =================== */
+function saveS() { LS.set("cx_sensi", S); }
+function view(v) {
+  ["formView", "resultView"].forEach(function (id) { $("#" + id).classList.toggle("hidden", id !== v); });
+  var open = v === "shareView";
+  $("#shareOv").classList.toggle("hidden", !open);
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) window.scrollTo(0, 0);
+}
+$("#genBtn").onclick = function () {
+  S = { device: picked.device, storage: picked.storage, age: parseInt(picked.age, 10), shares: 0, fake: 0, pending: 0, cooldownUntil: Date.now() + CFG.MIN_SHARE_SECONDS * 1000, revealed: false };
+  saveS(); renderShare();
+};
+$("#resetBtn").onclick = resetAll;
+$("#againBtn").onclick = resetAll;
+function resetAll() {
+  S = null; LS.del("cx_sensi"); picked = { device: "", storage: "", age: "" };
+  $("#phone").value = ""; $("#age").value = ""; hide("#found"); hide("#sug"); hide("#nf");
+  buildStorage(); refreshForm(); view("formView");
+}
+function shareMessage() {
+  var link = CFG.SITE_URL + (REF.code ? "/refer/" + REF.code : "");
+  return "Hi 👋\n\nYOU WANT FREE SENSITIVITY FOR YOUR DEVICES GET IT HERE\n" + link + "\n\nOR JOIN THIS CHANNEL FOR FREE FILES\nLIKE\n* BUNDLE\n* EMOTE\n* DRAG HS FILE\n* ENTRANCE\n* SKY DIVE\n* FIST\n* REDEEM CODE\n" + CFG.CHANNEL;
+}
+function metaChips(el) {
+  el.innerHTML = "<span>📱 " + esc(S.device) + "</span><span>💾 " + esc(S.storage) + "</span><span>🎂 Age " + S.age + "</span>";
+}
+var cdTimer;
+function renderShare() {
+  view("shareView"); var N = CFG.SHARES_NEEDED;
+  metaChips($("#shareMeta")); $("#devTxt").textContent = "";
+  var d = $("#dots"); d.innerHTML = "";
+  for (var i = 1; i <= N; i++) { var b = document.createElement("b"); b.textContent = i; if (i <= S.shares) b.className = "d"; d.appendChild(b); }
+  $("#barI").style.width = (S.shares / N * 100) + "%";
+  $("#progTxt").textContent = S.shares + " / " + N + " SHARES";
+  var btn = $("#shareBtn"); clearInterval(cdTimer);
+  if (S.shares >= N) { btn.className = "btn gen"; btn.textContent = "SHOW SENSI"; btn.onclick = showSensi; return; }
+  btn.onclick = doShare;
+  function tick() {
+    var left = Math.ceil((S.cooldownUntil - Date.now()) / 1000);
+    if (left > 0) { btn.className = "btn gen dim"; btn.textContent = "SHARE (" + left + ")"; }
+    else { btn.className = "btn gen"; btn.textContent = "SHARE"; clearInterval(cdTimer); }
+  }
+  tick(); cdTimer = setInterval(tick, 250);
+}
+function doShare() {
+  S.pending = Date.now(); S.hiddenAt = 0; saveS();
+  window.open("https://wa.me/?text=" + encodeURIComponent(shareMessage()), "_blank");
+  setTimeout(function () {
+    if (S && S.pending && !S.hiddenAt && !document.hidden) { S.pending = 0; saveS(); toast("WhatsApp did not open. Tap SHARE again"); }
+  }, 7000);
+}
+// time is measured from the moment the page is really hidden until it is visible again
+function onReturnFromShare(fromLoad) {
+  if (!S || !S.pending || S.revealed) return;
+  var away;
+  if (S.hiddenAt) away = (Date.now() - S.hiddenAt) / 1000;
+  else if (fromLoad === true) away = (Date.now() - S.pending) / 1000;
+  else return;
+  if (away < 1.2 && fromLoad !== true) { S.hiddenAt = 0; saveS(); return; } // tiny flicker, ignore
+  S.pending = 0; S.hiddenAt = 0;
+  if (away < CFG.MIN_SHARE_SECONDS) S.fake = (S.fake || 0) + 1;
+  S.shares = Math.min(CFG.SHARES_NEEDED, S.shares + 1);
+  S.cooldownUntil = Date.now() + CFG.MIN_SHARE_SECONDS * 1000; saveS();
+  $("#loadT").textContent = "Counting your share…"; show("#loadOv");
+  setTimeout(function () { hide("#loadOv"); renderShare(); toast("Share " + S.shares + "/" + CFG.SHARES_NEEDED + " counted"); }, 1800);
+}
+window.addEventListener("pageshow", function () { setTimeout(function () { onReturnFromShare(); }, 50); });
+function showSensi() {
+  if (S.fake > 0) {
+    var f = S.fake;
+    S.shares = Math.max(0, CFG.SHARES_NEEDED - f); S.fake = 0; S.cooldownUntil = Date.now() + CFG.MIN_SHARE_SECONDS * 1000; saveS();
+    msgBox(f + " FAKE SHARE" + (f > 1 ? "S" : "") + " DETECTED", "SHARE AGAIN. You only need to redo " + f + " share" + (f > 1 ? "s" : "") + ". You continue from where you stopped.", renderShare);
+    return;
+  }
+  var btn = $("#shareBtn"); btn.className = "btn dim"; btn.textContent = "LOADING…";
+  api("/api/sensi", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ device: S.device, storage: S.storage, age: S.age }) })
+    .then(function (r) { S.revealed = true; S.vals = r; S.genAt = Date.now(); saveS(); renderResult(true); })
+    .catch(function () { toast("Could not load sensi, try again"); renderShare(); });
+}
+function renderResult(anim) {
+  var r = S.vals; view("resultView");
+  $("#resTitle").textContent = "Your " + r.device + " Sensitivity";
+  metaChips($("#resMeta"));
+  var h = '<div class="row r-dpi"><span>Device DPI</span><b>' + r.dpi + "</b></div>";
+  r.values.forEach(function (x, i) { h += '<div class="row r-' + i + '" style="animation-delay:' + (i * .08) + 's"><span>' + esc(x.k) + "</span><b>" + x.v + "</b></div>"; });
+  h += '<div class="row r-6"><span>Fire Button Size</span><b>' + r.fireButton + "</b></div>";
+  $("#resRows").innerHTML = h;
+  if (anim) confetti();
+  tickLeft(); clearInterval(renderResult._t); renderResult._t = setInterval(tickLeft, 30000);
+}
+function tickLeft() {
+  if (!S || !S.revealed) return;
+  var ms = S.genAt + CFG.EXPIRE_HOURS * 3600e3 - Date.now();
+  if (ms <= 0) { clearInterval(renderResult._t); msgBox("SENSI EXPIRED", "Come back and generate another one free.", resetAll); return; }
+  $("#resLeft").textContent = "Expires in " + Math.floor(ms / 3600e3) + "h " + Math.floor(ms % 3600e3 / 60e3) + "m";
+}
+
+/* =================== DIAMOND =================== */
+var per = CFG.PRICE_PER_100 / 100;
+function naira(n) { return "₦" + Math.round(n).toLocaleString("en-NG"); }
+$("#dIn").addEventListener("input", function () { $("#dOut").textContent = naira((parseFloat(this.value) || 0) * per); });
+$("#nIn").addEventListener("input", function () { $("#nOut").textContent = Math.floor((parseFloat(this.value) || 0) / per).toLocaleString() + " 💎"; });
+[100, 310, 520, 1060, 2180, 5600].forEach(function (d) {
+  var e = document.createElement("div"); e.innerHTML = d + " 💎<small>" + naira(d * per) + "</small>";
+  e.onclick = function () { $("#dIn").value = d; $("#dOut").textContent = naira(d * per); };
+  $("#pk").appendChild(e);
+});
+
+/* =================== STYLISH TEXT =================== */
+function mapRange(s, up, lo, dg, ex) {
+  var out = "";
+  for (var ch of s) {
+    var c = ch.charCodeAt(0);
+    if (ex && ex[ch]) out += ex[ch];
+    else if (c >= 65 && c <= 90 && up) out += String.fromCodePoint(up + c - 65);
+    else if (c >= 97 && c <= 122 && lo) out += String.fromCodePoint(lo + c - 97);
+    else if (c >= 48 && c <= 57 && dg) out += String.fromCodePoint(dg + c - 48);
+    else out += ch;
+  }
+  return out;
+}
+var SMALL = { a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ", e: "ᴇ", f: "ꜰ", g: "ɢ", h: "ʜ", i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ", m: "ᴍ", n: "ɴ", o: "ᴏ", p: "ᴘ", q: "ǫ", r: "ʀ", s: "ꜱ", t: "ᴛ", u: "ᴜ", v: "ᴠ", w: "ᴡ", x: "x", y: "ʏ", z: "ᴢ" };
+var FLIP = { a: "ɐ", b: "q", c: "ɔ", d: "p", e: "ǝ", f: "ɟ", g: "ƃ", h: "ɥ", i: "ᴉ", j: "ɾ", k: "ʞ", l: "l", m: "ɯ", n: "u", o: "o", p: "d", q: "b", r: "ɹ", s: "s", t: "ʇ", u: "n", v: "ʌ", w: "ʍ", x: "x", y: "ʎ", z: "z" };
+var DS = { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" };
+var FONTS = [
+  function (s) { return mapRange(s, 0x1D400, 0x1D41A, 0x1D7CE); },
+  function (s) { return mapRange(s, 0x1D434, 0x1D44E, 0x1D7E2, { h: "ℎ" }); },
+  function (s) { return mapRange(s, 0x1D468, 0x1D482, 0x1D7CE); },
+  function (s) { return mapRange(s, 0x1D4D0, 0x1D4EA, 0x1D7CE); },
+  function (s) { return mapRange(s, 0x1D56C, 0x1D586, 0x1D7CE); },
+  function (s) { return mapRange(s, 0x1D538, 0x1D552, 0x1D7D8, DS); },
+  function (s) { return mapRange(s, 0x1D5D4, 0x1D5EE, 0x1D7EC); },
+  function (s) { return mapRange(s, 0x1D63C, 0x1D656, 0x1D7EC); },
+  function (s) { return mapRange(s, 0x1D670, 0x1D68A, 0x1D7F6); },
+  function (s) { return mapRange(s, 0x24B6, 0x24D0, 0).replace(/[0-9]/g, function (d) { return d === "0" ? "⓪" : String.fromCodePoint(0x245F + +d); }); },
+  function (s) { return mapRange(s.toUpperCase(), 0x1F130, 0, 0); },
+  function (s) { return mapRange(s.toUpperCase(), 0x1F170, 0, 0); },
+  function (s) { return mapRange(s, 0xFF21, 0xFF41, 0xFF10); },
+  function (s) { return s.toLowerCase().replace(/[a-z]/g, function (c) { return SMALL[c]; }); },
+  function (s) { return s.toLowerCase().split("").reverse().map(function (c) { return FLIP[c] || c; }).join(""); },
+  function (s) { return s.split("").map(function (c) { return c + "̶"; }).join(""); },
+  function (s) { return s.split("").map(function (c) { return c + "̲"; }).join(""); },
+  function (s) { return s.split("").map(function (c) { return c + "҉"; }).join(""); },
+  function (s) { return s.split("").join(" "); },
+  function (s) { return s.toUpperCase().split("").join("͜͡"); }
+];
+function deco(pairs) { return pairs.map(function (p) { return function (s) { return p[0] + s + p[1]; }; }); }
+var CATS = {
+  "✦ Popular": deco([["꧁༒", "༒꧂"], ["『", "』"], ["【", "】"], ["꧁", "꧂"], ["★彡", "彡★"], ["༺", "༻"], ["⚡", "⚡"], ["♛", "♛"], ["「", "」"], ["☬", "☬"], ["〖", "〗"], ["♕", "♕"], ["☠", "☠"], ["⫷", "⫸"], ["ᯓ★", "★ᯓ"], ["✦", "✦"], ["༒", "༒"], ["◥", "◤"], ["꧁☬", "☬꧂"], ["⛧", "⛧"]]),
+  "❤️ Love": deco([["♥", "♥"], ["❤️", "❤️"], ["💘", "💘"], ["💖", "💖"], ["♡", "♡"], ["❥", "❥"], ["💞", "💞"], ["🌹", "🌹"], ["💕", "💕"], ["😍", "😍"], ["♥彡", "彡♥"], ["❣", "❣"], ["༺♡", "♡༻"], ["꧁❤", "❤꧂"], ["💗", "💗"], ["🥰", "🥰"], ["ღ", "ღ"], ["♡彡", "彡♡"]]),
+  "🔥 Free Fire": deco([["🔥", "🔥"], ["亗 ", " 亗"], ["彡 ", " 彡"], ["乂 ", " 乂"], ["⚔ ", " ⚔"], ["🎯 ", " 🎯"], ["☠️ ", " ☠️"], ["💀 ", " 💀"], ["⚡ ", " ⚡"], ["FF•", "•FF"], ["༒☬ ", " ☬༒"], ["〄 ", " 〄"], ["『FF』", ""], ["", "ッ"], ["", " ✔"], ["", "ᴳᴼᴰ"], ["", " 乂"], ["", "ᵀᴴᴱ ᴷᴵᴺᴳ"], ["ꜱᴍ•", ""], ["ᴘʀᴏ•", ""], ["ʙᴅ•", ""], ["ɴɢ•", "ᴳᴳ"]]),
+  "✨ Symbols": deco([["✧", "✧"], ["✨", "✨"], ["⭐", "⭐"], ["★", "★"], ["☆", "☆"], ["❖", "❖"], ["◈", "◈"], ["⟡", "⟡"], ["✿", "✿"], ["❀", "❀"], ["♪", "♪"], ["☯", "☯"], ["⚜", "⚜"], ["♞", "♞"], ["♚", "♚"], ["❂", "❂"], ["✪", "✪"], ["҈", "҈"]]),
+  "🔤 Fonts": FONTS
+};
+var catName = "✦ Popular";
+function buildCats() {
+  var box = $("#cats"); box.innerHTML = "";
+  Object.keys(CATS).forEach(function (k) {
+    var b = document.createElement("div"); b.className = "cat" + (k === catName ? " on" : ""); b.textContent = k;
+    b.onclick = function () { catName = k; buildCats(); paintStyles(); };
+    box.appendChild(b);
+  });
+}
+function paintStyles() {
+  var t = $("#txtIn").value || "Your Name", box = $("#txtOut"); box.innerHTML = "";
+  CATS[catName].forEach(function (fn) {
+    var out = fn(t), row = document.createElement("div"); row.className = "sty";
+    var sp = document.createElement("span"); sp.textContent = out;
+    var bt = document.createElement("button"); bt.innerHTML = COPYSVG; bt.setAttribute("aria-label", "copy");
+    bt.onclick = function () { copyText(out).then(function () { toast("Copied ✔"); }); };
+    row.appendChild(sp); row.appendChild(bt); box.appendChild(row);
+  });
+}
+$("#txtIn").addEventListener("input", paintStyles);
+
+/* =================== HUD LIBRARY =================== */
+var hudF = 0;
+function paintHud() {
+  var ch = $("#fchips"); ch.innerHTML = "";
+  [0, 2, 3, 4, 5, 6].forEach(function (f) {
+    var b = document.createElement("button"); b.className = "fc" + (f === hudF ? " on" : ""); b.textContent = f ? f + " Finger" : "All";
+    b.onclick = function () { hudF = f; paintHud(); }; ch.appendChild(b);
+  });
+  var list = $("#hudList"); list.innerHTML = "";
+  (window.HUDS || []).filter(function (h) { return !hudF || h.fingers === hudF; }).forEach(function (h) {
+    var c = document.createElement("div"); c.className = "hc";
+    var act = h.code
+      ? '<div class="code"><div>' + esc(h.code) + '</div><button aria-label="copy">' + COPYSVG + "</button></div>"
+      : '<div class="code"><a class="btn cy" target="_blank" rel="noopener" href="' + waDM("Hi CINDIGO, I want the " + h.name + " code") + '">REQUEST CODE</a></div>';
+    c.innerHTML = '<div class="im"><img src="' + esc(h.img || "/cindigo.jpg") + '" alt=""><i>' + h.fingers + ' Finger</i></div><div class="bd"><h4>' + esc(h.name) + "</h4><p>" + esc(h.desc) + "</p>" + act + "</div>";
+    var cb = c.querySelector("button");
+    if (cb) cb.onclick = function () { copyText(h.code).then(function () { toast("HUD code copied ✔"); }); };
+    list.appendChild(c);
+  });
+}
+
+/* =================== COMBOS =================== */
+var CH = {}; (window.CHARS || []).forEach(function (c) { CH[c[0]] = { n: c[0], t: c[1], a: c[2], d: c[3] }; });
+function abilityCard(c) {
+  return '<div class="ab"><div class="t"><b>' + esc(c.n) + "</b><em class=\"" + c.t + '">' + (c.t === "A" ? "Active" : "Passive") + "</em></div><h6>" + esc(c.a) + "</h6><p>" + esc(c.d) + "</p></div>";
+}
+function paintCombos() {
+  var box = $("#comboList"); box.innerHTML = "";
+  (window.COMBOS || []).forEach(function (cb, i) {
+    var el = document.createElement("div"); el.className = "cb"; el.style.animationDelay = (i * .04) + "s";
+    var team = cb.team.map(function (n) { var c = CH[n] || { t: "P" }; return "<div>" + esc(n) + '<br><i class="' + c.t + '">' + c.t + "</i></div>"; }).join("");
+    el.innerHTML = "<h4>" + esc(cb.name) + "</h4><p>" + esc(cb.desc) + '</p><div class="tg"><span>' + esc(cb.tags[0]) + "</span><span>" + esc(cb.tags[1]) + '</span></div><div class="team">' + team + '</div><button class="btn">👁 VIEW ABILITIES</button>';
+    el.querySelector(".btn").onclick = function () { openSheet(cb); };
+    box.appendChild(el);
+  });
+  var cl = $("#charList"); cl.innerHTML = "";
+  ["A", "P"].forEach(function (t) {
+    cl.insertAdjacentHTML("beforeend", '<h5 style="color:var(--cy);font-size:18px;margin:6px 0 10px">' + (t === "A" ? "Active Characters" : "Passive Characters") + "</h5>");
+    Object.keys(CH).filter(function (k) { return CH[k].t === t; }).forEach(function (k) { cl.insertAdjacentHTML("beforeend", abilityCard(CH[k])); });
+  });
+}
+function openSheet(cb) {
+  $("#bsBody").innerHTML = '<div class="grab"></div><div class="hd"><h3>' + esc(cb.name) + '</h3><button class="x" id="bsX">✕</button></div><h5>Description</h5><p style="font-size:17px;line-height:1.5;color:#c8cfdc;margin:0 0 6px">' + esc(cb.desc) + "</p><h5>Character Abilities</h5>" + cb.team.map(function (n) { return CH[n] ? abilityCard(CH[n]) : ""; }).join("");
+  show("#bsOv");
+  $("#bsX").onclick = function () { hide("#bsOv"); };
+}
+$("#bsOv").addEventListener("click", function (e) { if (e.target === this) hide("#bsOv"); });
+$("#segC").onclick = function () { $("#segC").classList.add("on"); $("#segH").classList.remove("on"); show("#comboList"); hide("#charList"); };
+$("#segH").onclick = function () { $("#segH").classList.add("on"); $("#segC").classList.remove("on"); show("#charList"); hide("#comboList"); };
+
+/* =================== INIT =================== */
+buildStorage(); buildNav(); buildCats(); paintStyles(); paintHud(); paintCombos(); paintRef(); refreshForm();
+// ---- first visit: ask for a referral code (only once, and never for link visitors) ----
+(function () {
+  var fromLink = incomingRef();
+  var first = !LS.get("cx_seen", false) && !LS.get("cx_did", "");
+  if (first && !fromLink) {
+    show("#refAsk");
+    $("#askYes").onclick = function () { hide("#askBtns"); show("#askYesBox"); $("#askCode").focus(); };
+    $("#askNo").onclick = function () { LS.set("cx_seen", true); hide("#refAsk"); callRef(); };
+    $("#askApply").onclick = function () {
+      var c = $("#askCode").value.trim().toUpperCase();
+      if (!c) { toast("Type the code first"); return; }
+      callRef("status", { ref: c, strict: true }).then(function (r) {
+        LS.set("cx_seen", true); LS.set("cx_refby", c); hide("#refAsk");
+        toast(r && r.refStatus === "ok" ? "Code applied ✔ Your friend got +1" : "Welcome!");
+      }).catch(function (e) { toast(e && e.refStatus === "invalid" ? "Code not found. Check it" : "Try again"); });
+    };
+  } else { LS.set("cx_seen", true); callRef(); }
+})();
+if (S) {
+  if (S.revealed && S.vals) {
+    if (Date.now() > S.genAt + CFG.EXPIRE_HOURS * 3600e3) resetAll(); else renderResult(false);
+  } else if (S.device) { renderShare(); setTimeout(function () { onReturnFromShare(true); }, 100); }
+}
+</script>
+</body>
+</html>
